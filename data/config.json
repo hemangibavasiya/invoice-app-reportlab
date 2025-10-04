@@ -1,0 +1,19 @@
+{
+  "company": {
+    "name": "TRILOK PRECAST",
+    "gstin": "27AAVFT2748K1ZC",
+    "msme": "UDYAM-MH-21-0053662",
+    "address": "S.R No.239,Opp. Indian oilpetrol pump. hydrabadHighway. Vill.kakndi (nanded)",
+    "phone": "+919850008931",
+    "AuthorizedSignatory": "Jagdish bhai",
+    "bank": {
+      "name": "HDFC Bank - Nanded CIDCO",
+      "account": "50200090095335",
+      "ifsc": "HDFC0007138"
+    }
+  },
+  "tax": {
+    "cgst_rate": 9,
+    "sgst_rate": 9
+  }
+}

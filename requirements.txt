@@ -1,0 +1,5 @@
+reportlab
+num2words
+jinja2
+weasyprint
+PyPDF2

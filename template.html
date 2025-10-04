@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Trilok Precast Invoice</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #000;
+      background: #fff;
+    }
+
+    .invoice-container {
+      border: 3px solid #000;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #fff;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #000;
+      padding: 10px 15px;
+    }
+
+    .header-left,
+    .header-right {
+      flex: 1;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .header-center {
+      flex: 2;
+      text-align: center;
+    }
+
+    .header-center .title {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .header-center .sub-header {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .header-right {
+      text-align: right;
+    }
+
+    .blue-header td,
+    .blue-header {
+      background-color: #cce5ff !important;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    th,
+    td {
+      border: 1px solid #000;
+      padding: 5px;
+      font-size: 11px;
+      vertical-align: top;
+      word-break: break-word;
+      white-space: normal;
+    }
+
+    .no-border {
+      border: none !important;
+    }
+
+    .party-table {
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* .invoice-table {
+      width: 100%;
+      font-size: 11px;
+      margin-bottom: 10px;
+      page-break-inside: auto;
+    }
+
+    .invoice-table tr {
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+
+    .invoice-table td {
+      padding: 4px;
+    }
+
+    .invoice-table .bold td {
+      font-weight: bold;
+      background-color: #f2f2f2;
+    } */
+
+
+    .invoice-table {
+      width: 100%;
+      font-size: 11px;
+      margin-bottom: 10px;
+      border-collapse: collapse;
+      table-layout: fixed;
+      /* 👈 Ensures consistent column sizing */
+    }
+
+    .invoice-table tr {
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+
+    .invoice-table td,
+    .invoice-table th {
+      padding: 6px 4px;
+      word-wrap: break-word;
+      /* 👈 Wrap text nicely */
+      word-break: break-word;
+      /* 👈 Force breaks if too long */
+      white-space: normal;
+      /* 👈 Allow multi-line text */
+      vertical-align: middle;
+      /* 👈 Align text vertically center */
+      text-align: center;
+      /* 👈 Center all except description */
+    }
+
+    .invoice-table td:nth-child(2) {
+      text-align: left;
+      /* 👈 Product Description left-aligned */
+      width: 25%;
+      /* 👈 Fixed width for description */
+    }
+
+    .invoice-table td:nth-child(1) {
+      width: 3%;
+    }
+
+    /* S. No. */
+    .invoice-table td:nth-child(3) {
+      width: 4%;
+    }
+
+    /* HSN */
+    .invoice-table td:nth-child(4) {
+      width: 5%;
+    }
+
+    /* Per Rm */
+    .invoice-table td:nth-child(5) {
+      width: 4%;
+    }
+
+    /* Rate */
+    .invoice-table td:nth-child(6) {
+      width: 6%;
+    }
+
+    /* Amount */
+    .invoice-table td:nth-child(7) {
+      width: 8%;
+    }
+
+    /* Taxable Value */
+    .invoice-table td:nth-child(8),
+    .invoice-table td:nth-child(10) {
+      width: 3%;
+    }
+
+    /* CGST % / SGST % */
+    .invoice-table td:nth-child(9),
+    .invoice-table td:nth-child(11) {
+      width: 6%;
+    }
+
+    /* CGST Amt / SGST Amt */
+    .invoice-table td:nth-child(12) {
+      width: 10%;
+    }
+
+    /* Total */
+
+    .invoice-table .bold td {
+      font-weight: bold;
+      background-color: #f2f2f2;
+    }
+
+    .summary-table {
+      width: 100%;
+      font-size: 12px;
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+    }
+
+    .summary-table td {
+      padding: 6px;
+    }
+
+    .summary-table .blue-header td {
+      background-color: #cce0f5;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .summary-table .right {
+      text-align: right;
+    }
+
+    .summary-table .words {
+      font-style: italic;
+    }
+
+    .footer {
+      margin: 12px 0 6px 0;
+      font-size: 10px;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    /* Force headers/titles to stay with content */
+    .header-container,
+    .party-table,
+    .summary-table,
+    .footer {
+      page-break-inside: avoid;
+    }
+
+    @media print {
+      body {
+        margin: 0;
+        background: #fff;
+      }
+
+      .invoice-container {
+        margin: 0;
+        border: 2px solid #000;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="invoice-container">
+
+    <!-- header -->
+    <div class="header-container">
+      <div class="header-left"></div>
+      <div class="header-center">
+        <div class="title">{{config.company.name}}</div>
+        <div class="sub-header">
+          {{config.company.address}}<br>
+          <!-- S.R No.239, Opp. Indian Oil Petrol Pump.<br>
+          Hyderabad Highway, Vill. Kakndi (Nanded)<br> -->
+          Mo: <b>{{config.company.phone}}</b><br>
+          GSTIN: <b>{{config.company.gstin}}</b><br>
+          MSME: <b>{{config.company.msme}}</b>
+        </div>
+      </div>
+      <div class="header-right">{{copy_name}}</div>
+    </div>
+
+    <!-- invoice title -->
+    <table style="margin-bottom: 8px;">
+      <tr>
+        <td style="background-color:#cce5ff; text-align:center; font-weight:bold; font-size:15px;">
+          Tax Invoice
+        </td>
+      </tr>
+    </table>
+
+    <!-- invoice info -->
+    <table style="font-weight: bold; margin-bottom: 8px;">
+      <tr>
+        <td>Invoice No: {{invoice_no}}</td>
+        <td>Order No: {{transport}}</td>
+      </tr>
+      <tr>
+        <td>Invoice Date: {{invoice_date}}</td>
+        <td>Vehicle Number: {{vehicle_no}}</td>
+      </tr>
+      <tr>
+        <td>Reverse Charge (Y/N): {{reverse}}</td>
+        <td>Date of Supply: {{supply_date}}</td>
+      </tr>
+      <tr>
+        <td>State: {{bill_state}}</td>
+        <td>Place of Supply: {{place_of_supply}}</td>
+      </tr>
+    </table>
+
+    <!-- bill to / ship to -->
+    <table class="party-table">
+      <tr class="blue-header">
+        <td colspan="3">Bill to Party</td>
+        <td colspan="3">Ship to Party</td>
+      </tr>
+      <tr>
+        <td colspan="3"><b>Name:</b> {{bill_name}}</td>
+        <td colspan="3"><b>Name:</b> {{ship_name}}</td>
+      </tr>
+      <tr>
+        <td colspan="3"><b>Address:</b> {{bill_address}}</td>
+        <td colspan="3"><b>Address:</b> {{ship_address}}</td>
+      </tr>
+      <tr>
+        <td colspan="3"><b>GSTIN:</b> {{bill_gstin}}</td>
+        <td colspan="3"><b>GSTIN:</b> {{ship_gstin}}</td>
+      </tr>
+      <tr>
+        <td colspan="2"><b>State:</b> {{bill_state}}</td>
+        <td><b>Code:</b> {{bill_code}}</td>
+        <td colspan="2"><b>State:</b> {{ship_state}}</td>
+        <td><b>Code:</b> {{ship_code}}</td>
+      </tr>
+    </table>
+
+    <!-- product details -->
+    <table class="invoice-table">
+      <tr class="blue-header">
+        <td>S. No.</td>
+        <td>Product Description</td>
+        <td>HSN</td>
+        <td>Per Rm</td>
+        <td>Rate</td>
+        <td>Amount</td>
+        <td>Taxable Value</td>
+        <td>CGST %</td>
+        <td>CGST Amt</td>
+        <td>SGST %</td>
+        <td>SGST Amt</td>
+        <td>Total</td>
+      </tr>
+      {% for row in rows %}
+      <tr>
+        <td>{{loop.index}}</td>
+        <td>{{row.desc}}</td>
+        <td>{{row.hsn}}</td>
+        <td>{{row.qty}}</td>
+        <td>{{row.rate}}</td>
+        <td>{{row.amount}}</td>
+        <td>{{row.amount}}</td>
+        <td>{{config.tax.cgst_rate}}</td>
+        <td>{{row.cgst}}</td>
+        <td>{{config.tax.sgst_rate}}</td>
+        <td>{{row.sgst}}</td>
+        <td>{{row.total}}</td>
+      </tr>
+      {% endfor %}
+      <tr class="bold">
+        <td colspan="5">Total</td>
+        <td>{{taxable}}</td>
+        <td>{{taxable}}</td>
+        <td>{{config.tax.cgst_rate}}</td>
+        <td>{{cgst}}</td>
+        <td>{{config.tax.sgst_rate}}</td>
+        <td>{{sgst}}</td>
+        <td>{{total}}</td>
+      </tr>
+    </table>
+
+    <!-- summary -->
+    <table class="summary-table">
+      <tr>
+        <td class="blue-header" colspan="2">Total Invoice Amount in Words</td>
+        <td><b>Total Amount Before Tax</b></td>
+        <td><b>{{taxable}}</b></td>
+      </tr>
+      <tr>
+        <td colspan="2" rowspan="5" class="words">{{total_words}} only</td>
+        <td><b>Add: CGST 9%</b></td>
+        <td><b>{{cgst}}</b></td>
+      </tr>
+      <tr>
+        <td><b>Add: SGST 9%</b></td>
+        <td><b>{{sgst}}</b></td>
+      </tr>
+      <tr>
+        <td><b>Total Tax Amount 18%</b></td>
+        <td><b>{{cgst_plus_sgst}}</b></td>
+      </tr>
+      <tr>
+        <td><b>Total Amount After Tax</b></td>
+        <td><b>{{total}}</b></td>
+      </tr>
+      <tr>
+        <td class="blue-header"><b>GST on Reverse Charge</b></td>
+        <td><b>0</b></td>
+      </tr>
+      <tr class="blue-header">
+        <td colspan="2">Bank Details</td>
+        <td colspan="2">Common Seal</td>
+      </tr>
+      <tr>
+        <td colspan="2"><b>Bank: {{config.company.bank.name}}</b></td>
+        <td colspan="2" rowspan="3"></td>
+      </tr>
+      <tr>
+        <td colspan="2"><b>Acc. No: {{config.company.bank.account}}</b></td>
+      </tr>
+      <tr>
+        <td colspan="2"><b>Bank IFSC Code: {{config.company.bank.ifsc}}</b></td>
+      </tr>
+      <tr>
+        <td colspan="2"><b>Terms & Conditions</b></td>
+        <td colspan="2" class="right">
+          <b>For {{config.company.name}}<br><br><br></b>
+          {{config.company.AuthorizedSignatory}}<br>
+          <b>Authorised Signatory</b>
+        </td>
+      </tr>
+    </table>
+
+    <!-- footer -->
+    <div class="footer">
+      GST on Reverse Charge<br>
+      <i>Certified that the particulars given above are true and correct.</i>
+    </div>
+
+  </div>
+</body>
+
+</html>
